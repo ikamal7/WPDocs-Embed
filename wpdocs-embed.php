@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: WPDocs Embed
- * Plugin URI:  https://github.com/
- * Description: Embed PDF documents using a shortcode with a modern viewer.
+ * Plugin URI:  https://github.com/ikamal7/WPDocs-Embed
+ * Description: Embed PDF documents using a shortcode with a modern PDF.js viewer.
  * Version:     1.0.0
  * Author:      Manus
  * Author URI:  https://manus.im
@@ -24,15 +24,15 @@ define( 'WPDOCS_EMBED_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPDOCS_EMBED_URL', plugin_dir_url( __FILE__ ) );
 
 // Autoload classes.
-require_once WPDOCS_EMBED_PATH . 'includes/Autoloader.php';
+require_once WPDOCS_EMBED_PATH . 'autoload.php';
 
 /**
  * The main function responsible for returning the one true WPDocs_Embed instance.
  *
- * @return \WPDocsEmbed\Plugin
+ * @return \WPDocsEmbed\Core\Plugin
  */
 function wpdocs_embed() {
-	return WPDocsEmbed\Plugin::get_instance();
+	return WPDocsEmbed\Core\Plugin::get_instance();
 }
 
 // Initialize the plugin.
